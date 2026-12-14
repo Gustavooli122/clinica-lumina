@@ -1,0 +1,1270 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Clínica Lumina | Odontologia & Estética Facial</title>
+  <meta name="description" content="Cuide do seu sorriso e realce sua beleza com atendimento humanizado, tecnologia e profissionais qualificados. Agende sua avaliação.">
+  <meta name="theme-color" content="#f9faf7">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Fonte -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: "#26745D",
+            primaryDark: "#185642",
+            gold: "#B99B65",
+            ink: "#292F2C",
+            muted: "#737C76",
+            cream: "#F9FAF7",
+            soft: "#EFF3EF"
+          },
+          fontFamily: {
+            sans: ["DM Sans", "sans-serif"],
+            display: ["Playfair Display", "serif"]
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Ícones Lucide -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
+
+    body {
+      font-family: "DM Sans", sans-serif;
+      color: #292F2C;
+      overflow-x: hidden;
+    }
+
+    .font-display {
+      font-family: "Playfair Display", serif;
+    }
+
+    .hero-image {
+      background:
+        linear-gradient(180deg, transparent 65%, rgba(20, 45, 35, .15)),
+        url("https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1200&q=85")
+        center/cover;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .service-card {
+      transition: transform .3s ease, box-shadow .3s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 45px rgba(30, 70, 52, .09);
+    }
+
+    .faq-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows .3s ease;
+    }
+
+    .faq-content > div {
+      overflow: hidden;
+    }
+
+    .faq-item.active .faq-content {
+      grid-template-rows: 1fr;
+    }
+
+    .faq-icon {
+      transition: transform .3s ease;
+    }
+
+    .faq-item.active .faq-icon {
+      transform: rotate(45deg);
+    }
+
+    .mobile-menu {
+      transition: opacity .25s ease, transform .25s ease;
+    }
+
+    .mobile-menu.hidden-menu {
+      opacity: 0;
+      transform: translateY(-10px);
+      pointer-events: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-cream antialiased">
+
+  <!-- ==========================================
+       CONFIGURAÇÕES DA CLÍNICA
+       Edite os dados neste objeto para cada cliente.
+  =========================================== -->
+
+  <script>
+    const CLINICA = {
+      nome: "Clínica Lumina",
+      complemento: "Odontologia & Estética Facial",
+
+      cidade: "Centro, Campo Grande - MS",
+
+      whatsapp: "5567999999999",
+
+      endereco: "Rua Exemplo, 123 - Centro, Campo Grande - MS",
+
+      horario: "Segunda a sexta, das 08h às 18h",
+
+      instagram: "https://www.instagram.com/",
+
+      googleMaps: "https://www.google.com/maps/search/?api=1&query=Centro+Campo+Grande+MS",
+
+      mensagemGeral: "Olá! Gostaria de agendar uma avaliação na Clínica Lumina.",
+
+      // Só publique números comprovados.
+      indicadores: {
+        pacientes: "+2.500",
+        avaliacao: "4.9",
+        experiencia: "Humanizado",
+        tecnologia: "Moderna"
+      }
+    };
+  </script>
+
+  <!-- ==========================================
+       NAVBAR
+  =========================================== -->
+
+  <header id="navbar" class="fixed top-0 left-0 z-50 w-full bg-cream/95 backdrop-blur-md border-b border-gray-200/70">
+    <nav class="max-w-7xl mx-auto px-5 lg:px-8 h-[76px] flex items-center justify-between">
+
+      <!-- Logo -->
+      <a href="#inicio" class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-white">
+          <i data-lucide="flower-2" class="w-6 h-6"></i>
+        </div>
+
+        <div>
+          <span id="logo-nome" class="font-display text-xl font-semibold tracking-wide text-ink block leading-tight">Clínica Lumina</span>
+          <span class="text-[9px] tracking-[2px] uppercase text-muted">Odontologia & Estética</span>
+        </div>
+      </a>
+
+      <!-- Links desktop -->
+      <div class="hidden lg:flex items-center gap-8 text-sm font-medium text-gray-600">
+        <a href="#tratamentos" class="hover:text-primary transition">Tratamentos</a>
+        <a href="#sobre" class="hover:text-primary transition">Sobre</a>
+        <a href="#depoimentos" class="hover:text-primary transition">Depoimentos</a>
+        <a href="#localizacao" class="hover:text-primary transition">Localização</a>
+      </div>
+
+      <!-- Botão desktop -->
+      <a href="#" data-whatsapp
+        class="hidden lg:inline-flex items-center gap-2 bg-primary hover:bg-primaryDark text-white px-5 py-3 rounded-full text-sm font-semibold transition shadow-lg shadow-primary/10">
+        <i data-lucide="calendar-check" class="w-4 h-4"></i>
+        Agendar avaliação
+      </a>
+
+      <!-- Menu mobile -->
+      <button id="menu-toggle" aria-label="Abrir menu" aria-expanded="false"
+        class="lg:hidden w-10 h-10 flex items-center justify-center rounded-lg hover:bg-soft transition">
+        <i data-lucide="menu" class="w-6 h-6"></i>
+      </button>
+    </nav>
+
+    <!-- Menu mobile dropdown -->
+    <div id="mobile-menu" class="mobile-menu hidden-menu absolute top-[76px] left-0 w-full bg-white border-b border-gray-100 shadow-xl lg:hidden">
+      <div class="px-6 py-6 flex flex-col gap-5 text-sm font-medium text-gray-700">
+        <a href="#tratamentos" class="mobile-link">Tratamentos</a>
+        <a href="#sobre" class="mobile-link">Sobre</a>
+        <a href="#depoimentos" class="mobile-link">Depoimentos</a>
+        <a href="#localizacao" class="mobile-link">Localização</a>
+
+        <a href="#" data-whatsapp class="bg-primary text-white text-center py-3 rounded-full font-semibold">
+          Agendar avaliação
+        </a>
+      </div>
+    </div>
+  </header>
+
+
+  <main>
+
+    <!-- ==========================================
+         HERO SECTION
+    =========================================== -->
+
+    <section id="inicio" class="pt-32 pb-20 lg:pt-40 lg:pb-28 overflow-hidden">
+
+      <div class="max-w-7xl mx-auto px-5 lg:px-8 grid lg:grid-cols-2 gap-14 lg:gap-20 items-center">
+
+        <!-- Texto -->
+        <div class="reveal">
+
+          <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-primary text-xs font-semibold tracking-wide mb-7">
+            <span class="w-2 h-2 rounded-full bg-primary"></span>
+            Cuidado, beleza e confiança
+          </div>
+
+          <h1 class="font-display text-5xl sm:text-6xl lg:text-[68px] leading-[1.12] tracking-tight text-ink mb-7">
+            Sua melhor versão começa com
+            <span class="text-primary italic">cuidado.</span>
+          </h1>
+
+          <p class="text-muted text-base lg:text-lg leading-relaxed max-w-lg mb-9">
+            Um sorriso que transmite confiança e uma beleza que respeita sua essência. Descubra uma nova experiência em odontologia e estética facial.
+          </p>
+
+          <!-- Botões -->
+          <div class="flex flex-col sm:flex-row gap-4 mb-9">
+
+            <a href="#" data-whatsapp
+              class="inline-flex items-center justify-center gap-3 bg-primary hover:bg-primaryDark text-white px-7 py-4 rounded-full font-semibold text-sm transition shadow-xl shadow-primary/15">
+              <i data-lucide="message-circle" class="w-5 h-5"></i>
+              Agendar minha avaliação
+            </a>
+
+            <a href="#tratamentos"
+              class="inline-flex items-center justify-center gap-2 border border-gray-300 hover:border-primary hover:text-primary text-ink px-7 py-4 rounded-full font-semibold text-sm transition">
+              Conhecer tratamentos
+              <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+            </a>
+
+          </div>
+
+          <!-- Avaliação -->
+          <div class="flex items-center gap-4">
+
+            <div class="flex -space-x-3">
+              <div class="w-10 h-10 rounded-full border-2 border-cream bg-[#D7BBA3] flex items-center justify-center text-white text-xs font-bold">A</div>
+              <div class="w-10 h-10 rounded-full border-2 border-cream bg-[#9DAD9D] flex items-center justify-center text-white text-xs font-bold">M</div>
+              <div class="w-10 h-10 rounded-full border-2 border-cream bg-[#B8A2A0] flex items-center justify-center text-white text-xs font-bold">J</div>
+            </div>
+
+            <div>
+              <div class="flex items-center gap-1 text-gold mb-1">
+                <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+              </div>
+              <p class="text-xs text-muted">
+                <strong class="text-ink">Avaliação no Google</strong> · Nota demonstrativa
+              </p>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Imagem -->
+        <div class="reveal relative">
+
+          <div class="absolute -top-8 -right-8 w-48 h-48 bg-primary/10 rounded-full blur-3xl"></div>
+
+          <div class="relative h-[460px] sm:h-[560px] rounded-[180px_180px_30px_30px] overflow-hidden shadow-2xl shadow-gray-300/40">
+            <div class="hero-image w-full h-full"></div>
+          </div>
+
+          <!-- Card flutuante -->
+          <div class="absolute -bottom-6 -left-3 sm:-left-8 bg-white rounded-2xl p-5 shadow-xl shadow-gray-300/30 max-w-[235px]">
+            <div class="flex items-center gap-3 mb-2">
+              <div class="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center">
+                <i data-lucide="heart-handshake" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <p class="font-semibold text-sm">Cuidado personalizado</p>
+                <p class="text-xs text-muted">Cada pessoa é única</p>
+              </div>
+            </div>
+            <p class="text-xs text-muted leading-relaxed">
+              Atendimento pensado para respeitar suas necessidades e expectativas.
+            </p>
+          </div>
+
+          <!-- Detalhe dourado -->
+          <div class="absolute top-12 -right-3 w-16 h-16 rounded-full border border-gold/60"></div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ==========================================
+         CREDIBILIDADE
+    =========================================== -->
+
+    <section class="bg-white border-y border-gray-100 py-10">
+      <div class="max-w-7xl mx-auto px-5 lg:px-8">
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-8">
+
+          <div class="text-center reveal">
+            <h3 class="font-display text-3xl text-primary mb-2" id="indicador-pacientes">+2.500</h3>
+            <p class="text-xs text-muted">Pacientes atendidos*</p>
+          </div>
+
+          <div class="text-center reveal">
+            <h3 class="font-display text-3xl text-primary mb-2">4.9/5</h3>
+            <p class="text-xs text-muted">Avaliação no Google*</p>
+          </div>
+
+          <div class="text-center reveal">
+            <h3 class="font-display text-3xl text-primary mb-2">Tecnologia</h3>
+            <p class="text-xs text-muted">Equipamentos modernos*</p>
+          </div>
+
+          <div class="text-center reveal">
+            <h3 class="font-display text-3xl text-primary mb-2">Humano</h3>
+            <p class="text-xs text-muted">Atendimento acolhedor</p>
+          </div>
+
+        </div>
+
+        <p class="text-[10px] text-center text-muted mt-6">
+          *Indicadores ilustrativos. Substitua por informações verificadas antes da publicação.
+        </p>
+      </div>
+    </section>
+
+
+    <!-- ==========================================
+         TRATAMENTOS
+    =========================================== -->
+
+    <section id="tratamentos" class="py-24 lg:py-32">
+
+      <div class="max-w-7xl mx-auto px-5 lg:px-8">
+
+        <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+
+          <span class="text-primary text-xs uppercase tracking-[3px] font-bold">Nossos tratamentos</span>
+
+          <h2 class="font-display text-4xl lg:text-5xl mt-5 mb-5">
+            Cuidado em cada <span class="italic text-primary">detalhe.</span>
+          </h2>
+
+          <p class="text-muted leading-relaxed">
+            Soluções pensadas para valorizar sua saúde, autoestima e bem-estar, com planejamento individualizado.
+          </p>
+
+        </div>
+
+        <div id="services-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+          <!-- Card 1 -->
+          <article class="service-card reveal bg-white border border-gray-100 rounded-3xl p-8">
+            <div class="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center text-primary mb-7">
+              <i data-lucide="smile" class="w-7 h-7"></i>
+            </div>
+
+            <h3 class="font-display text-2xl mb-3">Clareamento Dental</h3>
+
+            <p class="text-sm text-muted leading-relaxed mb-7">
+              Procedimentos personalizados para melhorar a aparência do sorriso, respeitando as condições de cada paciente.
+            </p>
+
+            <a href="#" data-service="Clareamento Dental"
+              class="whatsapp-service inline-flex items-center gap-2 text-primary text-sm font-semibold hover:gap-3 transition-all">
+              Saber mais no WhatsApp
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="service-card reveal bg-white border border-gray-100 rounded-3xl p-8">
+            <div class="w-14 h-14 rounded-2xl bg-[#F5F0E6] flex items-center justify-center text-gold mb-7">
+              <i data-lucide="sparkles" class="w-7 h-7"></i>
+            </div>
+
+            <h3 class="font-display text-2xl mb-3">Harmonização Facial</h3>
+
+            <p class="text-sm text-muted leading-relaxed mb-7">
+              Planejamento estético individualizado para valorizar a harmonia facial e respeitar suas características.
+            </p>
+
+            <a href="#" data-service="Harmonização Facial"
+              class="whatsapp-service inline-flex items-center gap-2 text-primary text-sm font-semibold hover:gap-3 transition-all">
+              Saber mais no WhatsApp
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="service-card reveal bg-white border border-gray-100 rounded-3xl p-8">
+            <div class="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center text-primary mb-7">
+              <i data-lucide="layers" class="w-7 h-7"></i>
+            </div>
+
+            <h3 class="font-display text-2xl mb-3">Lentes Dentais</h3>
+
+            <p class="text-sm text-muted leading-relaxed mb-7">
+              Avaliação estética e funcional para quem deseja conhecer opções de transformação do sorriso.
+            </p>
+
+            <a href="#" data-service="Lentes Dentais"
+              class="whatsapp-service inline-flex items-center gap-2 text-primary text-sm font-semibold hover:gap-3 transition-all">
+              Saber mais no WhatsApp
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+          </article>
+
+          <!-- Card 4 -->
+          <article class="service-card reveal bg-white border border-gray-100 rounded-3xl p-8">
+            <div class="w-14 h-14 rounded-2xl bg-[#F5F0E6] flex items-center justify-center text-gold mb-7">
+              <i data-lucide="activity" class="w-7 h-7"></i>
+            </div>
+
+            <h3 class="font-display text-2xl mb-3">Toxina Botulínica</h3>
+
+            <p class="text-sm text-muted leading-relaxed mb-7">
+              Procedimentos com indicação individualizada, considerando características e necessidades de cada pessoa.
+            </p>
+
+            <a href="#" data-service="Toxina Botulínica"
+              class="whatsapp-service inline-flex items-center gap-2 text-primary text-sm font-semibold hover:gap-3 transition-all">
+              Saber mais no WhatsApp
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+          </article>
+
+          <!-- Card 5 -->
+          <article class="service-card reveal bg-white border border-gray-100 rounded-3xl p-8">
+            <div class="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center text-primary mb-7">
+              <i data-lucide="shield-check" class="w-7 h-7"></i>
+            </div>
+
+            <h3 class="font-display text-2xl mb-3">Implantes Dentários</h3>
+
+            <p class="text-sm text-muted leading-relaxed mb-7">
+              Avaliação das possibilidades de reabilitação oral para recuperar função, conforto e estética.
+            </p>
+
+            <a href="#" data-service="Implantes Dentários"
+              class="whatsapp-service inline-flex items-center gap-2 text-primary text-sm font-semibold hover:gap-3 transition-all">
+              Saber mais no WhatsApp
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+          </article>
+
+          <!-- Card 6 -->
+          <article class="service-card reveal bg-white border border-gray-100 rounded-3xl p-8">
+            <div class="w-14 h-14 rounded-2xl bg-[#F5F0E6] flex items-center justify-center text-gold mb-7">
+              <i data-lucide="heart-pulse" class="w-7 h-7"></i>
+            </div>
+
+            <h3 class="font-display text-2xl mb-3">Limpeza e Prevenção</h3>
+
+            <p class="text-sm text-muted leading-relaxed mb-7">
+              Cuidados preventivos e acompanhamento odontológico para manter a saúde bucal em dia.
+            </p>
+
+            <a href="#" data-service="Limpeza e Prevenção"
+              class="whatsapp-service inline-flex items-center gap-2 text-primary text-sm font-semibold hover:gap-3 transition-all">
+              Saber mais no WhatsApp
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+          </article>
+
+        </div>
+
+        <div class="text-center mt-14 reveal">
+          <p class="text-sm text-muted mb-5">Não encontrou o que procura?</p>
+          <a href="#" data-whatsapp
+            class="inline-flex items-center gap-2 text-primary font-semibold text-sm border-b border-primary pb-1">
+            Converse com nossa equipe
+            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ==========================================
+         SOBRE / DIFERENCIAIS
+    =========================================== -->
+
+    <section id="sobre" class="py-24 lg:py-28 bg-[#F0F3EF]">
+
+      <div class="max-w-7xl mx-auto px-5 lg:px-8 grid lg:grid-cols-2 gap-16 items-center">
+
+        <!-- Imagem -->
+        <div class="relative reveal">
+
+          <div class="rounded-[28px] overflow-hidden h-[430px] lg:h-[570px]">
+            <img
+              src="https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&fit=crop&w=1100&q=85"
+              alt="Ambiente moderno de atendimento odontológico"
+              class="w-full h-full object-cover"
+              loading="lazy">
+          </div>
+
+          <div class="absolute -bottom-8 -right-3 sm:-right-8 bg-white p-6 rounded-2xl shadow-xl max-w-[240px]">
+            <i data-lucide="quote" class="text-gold w-8 h-8 mb-3"></i>
+            <p class="font-display text-xl leading-snug">
+              "Cuidar de você é nossa prioridade."
+            </p>
+          </div>
+
+          <div class="absolute -top-5 -left-5 w-24 h-24 border border-gold rounded-full"></div>
+
+        </div>
+
+        <!-- Texto -->
+        <div class="reveal lg:pl-6">
+
+          <span class="text-primary text-xs uppercase tracking-[3px] font-bold">Sobre a clínica</span>
+
+          <h2 class="font-display text-4xl lg:text-5xl mt-5 mb-7 leading-tight">
+            Mais que estética, uma experiência de
+            <span class="italic text-primary">cuidado.</span>
+          </h2>
+
+          <p class="text-muted leading-relaxed mb-5">
+            A Clínica Lumina nasceu com o propósito de oferecer um atendimento que une conhecimento profissional, tecnologia e atenção individualizada.
+          </p>
+
+          <p class="text-muted leading-relaxed mb-9">
+            Acreditamos que cada pessoa possui necessidades únicas. Por isso, buscamos compreender suas expectativas e construir um planejamento adequado para cada caso.
+          </p>
+
+          <!-- Checklist -->
+          <div class="space-y-6">
+
+            <div class="flex gap-4">
+              <div class="w-11 h-11 shrink-0 rounded-xl bg-white flex items-center justify-center text-primary">
+                <i data-lucide="heart-handshake" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h3 class="font-semibold mb-1">Atendimento acolhedor</h3>
+                <p class="text-sm text-muted">Um ambiente pensado para proporcionar conforto e tranquilidade.</p>
+              </div>
+            </div>
+
+            <div class="flex gap-4">
+              <div class="w-11 h-11 shrink-0 rounded-xl bg-white flex items-center justify-center text-primary">
+                <i data-lucide="clipboard-check" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h3 class="font-semibold mb-1">Transparência no planejamento</h3>
+                <p class="text-sm text-muted">Informações claras sobre procedimentos, custos e possibilidades.</p>
+              </div>
+            </div>
+
+            <div class="flex gap-4">
+              <div class="w-11 h-11 shrink-0 rounded-xl bg-white flex items-center justify-center text-primary">
+                <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h3 class="font-semibold mb-1">Profissionais qualificados</h3>
+                <p class="text-sm text-muted">Atendimento realizado por profissionais habilitados para cada procedimento.</p>
+              </div>
+            </div>
+
+          </div>
+
+          <a href="#" data-whatsapp
+            class="inline-flex items-center gap-3 bg-primary hover:bg-primaryDark text-white px-7 py-4 rounded-full font-semibold text-sm mt-10 transition">
+            Quero conhecer a clínica
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ==========================================
+         DEPOIMENTOS
+    =========================================== -->
+
+    <section id="depoimentos" class="py-24 lg:py-32">
+
+      <div class="max-w-7xl mx-auto px-5 lg:px-8">
+
+        <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+
+          <span class="text-primary text-xs uppercase tracking-[3px] font-bold">Experiências</span>
+
+          <h2 class="font-display text-4xl lg:text-5xl mt-5 mb-5">
+            O que dizem sobre nós.
+          </h2>
+
+          <p class="text-muted leading-relaxed">
+            A confiança é construída em cada atendimento, com respeito, atenção e dedicação.
+          </p>
+
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6">
+
+          <!-- Depoimento 1 -->
+          <article class="reveal bg-white border border-gray-100 rounded-3xl p-8">
+
+            <div class="flex gap-1 text-gold mb-6">
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+            </div>
+
+            <p class="font-display text-xl leading-relaxed mb-8">
+              "Fui muito bem recebida. Toda a equipe explicou o procedimento com muita atenção e me deixou tranquila."
+            </p>
+
+            <div class="flex items-center gap-3 border-t border-gray-100 pt-6">
+              <div class="w-11 h-11 rounded-full bg-[#E8D5C6] flex items-center justify-center font-semibold text-[#886A55]">A</div>
+              <div>
+                <h4 class="font-semibold text-sm">Ana M.</h4>
+                <p class="text-xs text-muted">Paciente — exemplo ilustrativo</p>
+              </div>
+            </div>
+
+          </article>
+
+          <!-- Depoimento 2 -->
+          <article class="reveal bg-white border border-gray-100 rounded-3xl p-8">
+
+            <div class="flex gap-1 text-gold mb-6">
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+            </div>
+
+            <p class="font-display text-xl leading-relaxed mb-8">
+              "Gostei muito do atendimento e do cuidado em explicar cada etapa. O ambiente também é muito agradável."
+            </p>
+
+            <div class="flex items-center gap-3 border-t border-gray-100 pt-6">
+              <div class="w-11 h-11 rounded-full bg-[#D5E0D5] flex items-center justify-center font-semibold text-[#58765B]">M</div>
+              <div>
+                <h4 class="font-semibold text-sm">Mariana R.</h4>
+                <p class="text-xs text-muted">Paciente — exemplo ilustrativo</p>
+              </div>
+            </div>
+
+          </article>
+
+          <!-- Depoimento 3 -->
+          <article class="reveal bg-white border border-gray-100 rounded-3xl p-8">
+
+            <div class="flex gap-1 text-gold mb-6">
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+            </div>
+
+            <p class="font-display text-xl leading-relaxed mb-8">
+              "Desde o primeiro contato tive uma ótima experiência. Atendimento atencioso e muita clareza nas orientações."
+            </p>
+
+            <div class="flex items-center gap-3 border-t border-gray-100 pt-6">
+              <div class="w-11 h-11 rounded-full bg-[#E5DDEB] flex items-center justify-center font-semibold text-[#806B8E]">J</div>
+              <div>
+                <h4 class="font-semibold text-sm">Juliana P.</h4>
+                <p class="text-xs text-muted">Paciente — exemplo ilustrativo</p>
+              </div>
+            </div>
+
+          </article>
+
+        </div>
+
+        <p class="text-center text-[11px] text-muted mt-8">
+          Depoimentos fictícios para demonstração do layout. Substituir por avaliações reais, autorizadas e verificáveis.
+        </p>
+
+      </div>
+    </section>
+
+
+    <!-- ==========================================
+         CTA INTERMEDIÁRIO
+    =========================================== -->
+
+    <section class="px-5 lg:px-8 pb-24">
+
+      <div class="max-w-7xl mx-auto bg-primary rounded-[32px] px-8 py-14 lg:py-20 lg:px-20 relative overflow-hidden reveal">
+
+        <div class="absolute -right-20 -top-32 w-96 h-96 rounded-full border border-white/10"></div>
+        <div class="absolute -right-10 -top-20 w-72 h-72 rounded-full border border-white/10"></div>
+
+        <div class="relative z-10 max-w-2xl">
+
+          <span class="text-white/70 text-xs uppercase tracking-[3px] font-semibold">Seu próximo passo</span>
+
+          <h2 class="font-display text-4xl lg:text-5xl text-white mt-5 mb-6 leading-tight">
+            Que tal começar a cuidar de você hoje?
+          </h2>
+
+          <p class="text-white/75 leading-relaxed mb-9">
+            Converse com nossa equipe, tire suas dúvidas e descubra qual atendimento pode atender às suas necessidades.
+          </p>
+
+          <a href="#" data-whatsapp
+            class="inline-flex items-center gap-3 bg-white text-primary hover:bg-gray-100 px-8 py-4 rounded-full font-bold text-sm transition">
+            <i data-lucide="message-circle" class="w-5 h-5"></i>
+            Falar pelo WhatsApp
+            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ==========================================
+         FAQ
+    =========================================== -->
+
+    <section id="faq" class="py-24 bg-white">
+
+      <div class="max-w-4xl mx-auto px-5 lg:px-8">
+
+        <div class="text-center mb-14 reveal">
+
+          <span class="text-primary text-xs uppercase tracking-[3px] font-bold">Dúvidas frequentes</span>
+
+          <h2 class="font-display text-4xl lg:text-5xl mt-5 mb-5">
+            Podemos esclarecer?
+          </h2>
+
+          <p class="text-muted text-sm">
+            Algumas respostas para ajudar você a conhecer melhor nosso atendimento.
+          </p>
+
+        </div>
+
+        <div class="space-y-4">
+
+          <!-- FAQ 1 -->
+          <div class="faq-item reveal border border-gray-200 rounded-2xl overflow-hidden">
+
+            <button class="faq-question w-full flex items-center justify-between text-left p-6 gap-5" aria-expanded="false">
+
+              <span class="font-semibold text-sm lg:text-base">Como funciona a primeira avaliação?</span>
+
+              <span class="faq-icon w-9 h-9 shrink-0 rounded-full bg-primary/10 text-primary flex items-center justify-center">
+                <i data-lucide="plus" class="w-5 h-5"></i>
+              </span>
+
+            </button>
+
+            <div class="faq-content">
+              <div>
+                <p class="px-6 pb-6 text-sm text-muted leading-relaxed">
+                  Na primeira consulta, o profissional conversa com você, entende suas necessidades e realiza a avaliação adequada. Depois, apresenta as possibilidades de tratamento, quando indicadas.
+                </p>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- FAQ 2 -->
+          <div class="faq-item reveal border border-gray-200 rounded-2xl overflow-hidden">
+
+            <button class="faq-question w-full flex items-center justify-between text-left p-6 gap-5" aria-expanded="false">
+
+              <span class="font-semibold text-sm lg:text-base">A clínica aceita convênios e parcelamento?</span>
+
+              <span class="faq-icon w-9 h-9 shrink-0 rounded-full bg-primary/10 text-primary flex items-center justify-center">
+                <i data-lucide="plus" class="w-5 h-5"></i>
+              </span>
+
+            </button>
+
+            <div class="faq-content">
+              <div>
+                <p class="px-6 pb-6 text-sm text-muted leading-relaxed">
+                  As condições de pagamento e eventuais convênios variam conforme os serviços oferecidos. Entre em contato pelo WhatsApp para consultar as opções disponíveis.
+                </p>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- FAQ 3 -->
+          <div class="faq-item reveal border border-gray-200 rounded-2xl overflow-hidden">
+
+            <button class="faq-question w-full flex items-center justify-between text-left p-6 gap-5" aria-expanded="false">
+
+              <span class="font-semibold text-sm lg:text-base">Como posso agendar um atendimento?</span>
+
+              <span class="faq-icon w-9 h-9 shrink-0 rounded-full bg-primary/10 text-primary flex items-center justify-center">
+                <i data-lucide="plus" class="w-5 h-5"></i>
+              </span>
+
+            </button>
+
+            <div class="faq-content">
+              <div>
+                <p class="px-6 pb-6 text-sm text-muted leading-relaxed">
+                  Você pode clicar em qualquer botão de WhatsApp nesta página e conversar diretamente com nossa equipe para verificar os horários disponíveis.
+                </p>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- FAQ 4 -->
+          <div class="faq-item reveal border border-gray-200 rounded-2xl overflow-hidden">
+
+            <button class="faq-question w-full flex items-center justify-between text-left p-6 gap-5" aria-expanded="false">
+
+              <span class="font-semibold text-sm lg:text-base">Qual é o horário de funcionamento?</span>
+
+              <span class="faq-icon w-9 h-9 shrink-0 rounded-full bg-primary/10 text-primary flex items-center justify-center">
+                <i data-lucide="plus" class="w-5 h-5"></i>
+              </span>
+
+            </button>
+
+            <div class="faq-content">
+              <div>
+                <p class="px-6 pb-6 text-sm text-muted leading-relaxed">
+                  Nosso horário de atendimento é de segunda a sexta, das 08h às 18h. Entre em contato para confirmar a disponibilidade e eventuais alterações.
+                </p>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+        <div class="text-center mt-10">
+          <p class="text-sm text-muted mb-4">Ainda tem alguma dúvida?</p>
+          <a href="#" data-whatsapp class="text-primary font-semibold text-sm inline-flex items-center gap-2">
+            Pergunte pelo WhatsApp
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ==========================================
+         LOCALIZAÇÃO
+    =========================================== -->
+
+    <section id="localizacao" class="py-24 lg:py-28 bg-[#F0F3EF]">
+
+      <div class="max-w-7xl mx-auto px-5 lg:px-8">
+
+        <div class="grid lg:grid-cols-2 gap-14 items-center">
+
+          <!-- Informações -->
+          <div class="reveal">
+
+            <span class="text-primary text-xs uppercase tracking-[3px] font-bold">Onde estamos</span>
+
+            <h2 class="font-display text-4xl lg:text-5xl mt-5 mb-6">
+              Será um prazer receber você.
+            </h2>
+
+            <p class="text-muted leading-relaxed mb-10">
+              Estamos em uma localização de fácil acesso. Entre em contato para obter orientações e agendar sua visita.
+            </p>
+
+            <div class="space-y-7">
+
+              <div class="flex gap-4">
+                <div class="w-12 h-12 shrink-0 rounded-xl bg-white flex items-center justify-center text-primary">
+                  <i data-lucide="map-pin" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <h3 class="font-semibold mb-1">Endereço</h3>
+                  <p id="endereco" class="text-sm text-muted leading-relaxed">Rua Exemplo, 123 - Centro, Campo Grande - MS</p>
+                </div>
+              </div>
+
+              <div class="flex gap-4">
+                <div class="w-12 h-12 shrink-0 rounded-xl bg-white flex items-center justify-center text-primary">
+                  <i data-lucide="clock" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <h3 class="font-semibold mb-1">Funcionamento</h3>
+                  <p id="horario" class="text-sm text-muted">Segunda a sexta, das 08h às 18h</p>
+                </div>
+              </div>
+
+              <div class="flex gap-4">
+                <div class="w-12 h-12 shrink-0 rounded-xl bg-white flex items-center justify-center text-primary">
+                  <i data-lucide="message-circle" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <h3 class="font-semibold mb-1">Agendamentos</h3>
+                  <p class="text-sm text-muted">Fale diretamente com nossa equipe pelo WhatsApp.</p>
+                </div>
+              </div>
+
+            </div>
+
+            <a id="maps-link" href="#" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 text-primary font-semibold text-sm mt-10">
+              Abrir localização no Google Maps
+              <i data-lucide="external-link" class="w-4 h-4"></i>
+            </a>
+
+          </div>
+
+          <!-- Mapa -->
+          <div class="reveal">
+
+            <div class="rounded-3xl overflow-hidden bg-white border border-gray-200 p-3 shadow-lg shadow-gray-200/40">
+
+              <iframe
+                id="mapa"
+                title="Localização da clínica no Google Maps"
+                src="https://maps.google.com/maps?q=Centro%20Campo%20Grande%20MS&t=&z=14&ie=UTF8&iwloc=&output=embed"
+                width="100%"
+                height="420"
+                style="border:0"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                allowfullscreen>
+              </iframe>
+
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- ==========================================
+       FOOTER
+  =========================================== -->
+
+  <footer class="bg-[#202B26] text-white pt-16 pb-8">
+
+    <div class="max-w-7xl mx-auto px-5 lg:px-8">
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-12 pb-14 border-b border-white/10">
+
+        <!-- Marca -->
+        <div class="lg:col-span-2">
+
+          <a href="#inicio" class="inline-flex items-center gap-3 mb-6">
+            <div class="w-11 h-11 rounded-xl bg-primary flex items-center justify-center">
+              <i data-lucide="flower-2" class="w-6 h-6"></i>
+            </div>
+            <div>
+              <span id="footer-nome" class="font-display text-xl block">Clínica Lumina</span>
+              <span class="text-[9px] uppercase tracking-[2px] text-white/50">Odontologia & Estética</span>
+            </div>
+          </a>
+
+          <p class="text-sm text-white/60 leading-relaxed max-w-sm mb-7">
+            Cuidado, tecnologia e atenção individualizada para valorizar sua saúde e autoestima.
+          </p>
+
+          <a id="instagram-link" href="#" target="_blank" rel="noopener noreferrer"
+            class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-primary transition">
+            <i data-lucide="instagram" class="w-5 h-5"></i>
+          </a>
+
+        </div>
+
+        <!-- Navegação -->
+        <div>
+          <h3 class="font-semibold mb-6">Navegação</h3>
+
+          <div class="flex flex-col gap-4 text-sm text-white/60">
+            <a href="#inicio" class="hover:text-white transition">Início</a>
+            <a href="#tratamentos" class="hover:text-white transition">Tratamentos</a>
+            <a href="#sobre" class="hover:text-white transition">Sobre nós</a>
+            <a href="#depoimentos" class="hover:text-white transition">Depoimentos</a>
+            <a href="#localizacao" class="hover:text-white transition">Localização</a>
+          </div>
+        </div>
+
+        <!-- Contato -->
+        <div>
+          <h3 class="font-semibold mb-6">Contato</h3>
+
+          <div class="flex flex-col gap-4 text-sm text-white/60">
+
+            <p id="footer-endereco" class="leading-relaxed">Rua Exemplo, 123 - Centro, Campo Grande - MS</p>
+
+            <p id="footer-horario">Segunda a sexta, das 08h às 18h</p>
+
+            <a href="#" data-whatsapp class="text-white hover:text-primary transition">
+              Falar pelo WhatsApp
+            </a>
+
+          </div>
+        </div>
+
+      </div>
+
+      <div class="flex flex-col sm:flex-row justify-between items-center gap-4 pt-8 text-xs text-white/40">
+
+        <p>© <span id="ano"></span> <span id="footer-nome-2">Clínica Lumina</span>. Todos os direitos reservados.</p>
+
+        <p>Desenvolvido com cuidado.</p>
+
+      </div>
+
+    </div>
+  </footer>
+
+
+  <!-- ==========================================
+       BOTÃO FLUTUANTE WHATSAPP
+  =========================================== -->
+
+  <a href="#" data-whatsapp
+    aria-label="Conversar pelo WhatsApp"
+    class="fixed bottom-5 right-5 z-40 w-14 h-14 rounded-full bg-[#25D366] hover:bg-[#1EBE5D] text-white flex items-center justify-center shadow-xl shadow-green-900/20 transition hover:scale-105">
+
+    <i data-lucide="message-circle" class="w-7 h-7"></i>
+
+  </a>
+
+
+  <!-- ==========================================
+       JAVASCRIPT
+  =========================================== -->
+
+  <script>
+
+    // ------------------------------------------
+    // 1. CONFIGURAÇÃO DINÂMICA DA CLÍNICA
+    // ------------------------------------------
+
+    document.title = `${CLINICA.nome} | ${CLINICA.complemento}`;
+
+    document.getElementById("logo-nome").textContent = CLINICA.nome;
+    document.getElementById("footer-nome").textContent = CLINICA.nome;
+    document.getElementById("footer-nome-2").textContent = CLINICA.nome;
+
+    document.getElementById("endereco").textContent = CLINICA.endereco;
+    document.getElementById("footer-endereco").textContent = CLINICA.endereco;
+
+    document.getElementById("horario").textContent = CLINICA.horario;
+    document.getElementById("footer-horario").textContent = CLINICA.horario;
+
+    document.getElementById("maps-link").href = CLINICA.googleMaps;
+    document.getElementById("instagram-link").href = CLINICA.instagram;
+
+    document.getElementById("ano").textContent = new Date().getFullYear();
+
+    // ------------------------------------------
+    // 2. WHATSAPP
+    // ------------------------------------------
+
+    // Gera links com mensagens dinâmicas.
+    function gerarLinkWhatsApp(mensagem) {
+
+      const numero = CLINICA.whatsapp.replace(/\D/g, "");
+
+      const texto = encodeURIComponent(mensagem);
+
+      return `https://wa.me/${numero}?text=${texto}`;
+    }
+
+    // Botões gerais.
+    document.querySelectorAll("[data-whatsapp]").forEach(botao => {
+
+      botao.href = gerarLinkWhatsApp(CLINICA.mensagemGeral);
+
+      botao.target = "_blank";
+      botao.rel = "noopener noreferrer";
+
+    });
+
+    // Botões individuais dos tratamentos.
+    document.querySelectorAll("[data-service]").forEach(botao => {
+
+      const tratamento = botao.dataset.service;
+
+      const mensagem = `Olá! Gostaria de saber mais sobre o tratamento de ${tratamento} na ${CLINICA.nome}. Poderiam me passar mais informações?`;
+
+      botao.href = gerarLinkWhatsApp(mensagem);
+
+      botao.target = "_blank";
+      botao.rel = "noopener noreferrer";
+
+    });
+
+    // ------------------------------------------
+    // 3. MENU MOBILE
+    // ------------------------------------------
+
+    const menuToggle = document.getElementById("menu-toggle");
+    const mobileMenu = document.getElementById("mobile-menu");
+
+    function fecharMenu() {
+
+      mobileMenu.classList.add("hidden-menu");
+
+      menuToggle.setAttribute("aria-expanded", "false");
+
+      menuToggle.innerHTML = '<i data-lucide="menu" class="w-6 h-6"></i>';
+
+      lucide.createIcons();
+
+    }
+
+    menuToggle.addEventListener("click", () => {
+
+      const aberto = !mobileMenu.classList.contains("hidden-menu");
+
+      if (aberto) {
+
+        fecharMenu();
+
+      } else {
+
+        mobileMenu.classList.remove("hidden-menu");
+
+        menuToggle.setAttribute("aria-expanded", "true");
+
+        menuToggle.innerHTML = '<i data-lucide="x" class="w-6 h-6"></i>';
+
+        lucide.createIcons();
+
+      }
+
+    });
+
+    // Fecha o menu ao clicar em um link.
+    document.querySelectorAll(".mobile-link").forEach(link => {
+
+      link.addEventListener("click", fecharMenu);
+
+    });
+
+    // Fecha o menu ao redimensionar para desktop.
+    window.addEventListener("resize", () => {
+
+      if (window.innerWidth >= 1024) {
+        fecharMenu();
+      }
+
+    });
+
+    // ------------------------------------------
+    // 4. FAQ ACORDEÃO
+    // ------------------------------------------
+
+    const perguntas = document.querySelectorAll(".faq-question");
+
+    perguntas.forEach(pergunta => {
+
+      pergunta.addEventListener("click", () => {
+
+        const itemAtual = pergunta.closest(".faq-item");
+
+        const estavaAberto = itemAtual.classList.contains("active");
+
+        // Fecha os demais itens.
+        document.querySelectorAll(".faq-item").forEach(item => {
+
+          item.classList.remove("active");
+
+          item.querySelector(".faq-question").setAttribute("aria-expanded", "false");
+
+        });
+
+        // Abre o item selecionado.
+        if (!estavaAberto) {
+
+          itemAtual.classList.add("active");
+
+          pergunta.setAttribute("aria-expanded", "true");
+
+        }
+
+      });
+
+    });
+
+    // ------------------------------------------
+    // 5. ANIMAÇÕES AO ROLAR A PÁGINA
+    // ------------------------------------------
+
+    const elementos = document.querySelectorAll(".reveal");
+
+    const observador = new IntersectionObserver((entradas, observer) => {
+
+      entradas.forEach(entrada => {
+
+        if (entrada.isIntersecting) {
+
+          entrada.target.classList.add("visible");
+
+          observer.unobserve(entrada.target);
+
+        }
+
+      });
+
+    }, {
+      threshold: 0.12
+    });
+
+    elementos.forEach(elemento => {
+
+      observador.observe(elemento);
+
+    });
+
+    // ------------------------------------------
+    // 6. ÍCONES LUCIDE
+    // ------------------------------------------
+
+    lucide.createIcons();
+
+  </script>
+
+</body>
+</html>
